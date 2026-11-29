@@ -85,6 +85,12 @@ section{padding:64px 0}
 .contact .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
 footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
+.live{position:relative;overflow:hidden;background:#fff}
+.live iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform-origin:0 0;pointer-events:none}
+.work .pic{aspect-ratio:auto;height:340px;background:var(--tint);display:flex;align-items:flex-end;justify-content:center;padding-top:28px;overflow:hidden}
+.mini{width:190px;height:100%;border-radius:30px 30px 0 0;background:#101a1f;padding:7px 7px 0}
+.mini .screen{border-radius:24px 24px 0 0;height:100%;width:100%}
+
 @media (min-width:860px){
   section{padding:96px 0}
   .hero{padding:72px 0 96px}
@@ -96,7 +102,6 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
   .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .contact .wrap{grid-template-columns:1.2fr 1fr;align-items:center}
 }
-:root{--dent:url(https://images.pexels.com/photos/31043312/pexels-photo-31043312.jpeg?auto=compress&cs=tinysrgb&w=700);--uzd:url(https://images.pexels.com/photos/7089394/pexels-photo-7089394.jpeg?auto=compress&cs=tinysrgb&w=700)}
 </style>
 </head>
 <body>
@@ -127,20 +132,10 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
     </div>
     <div class="phones" aria-label="Приклади сайтів на телефоні">
       <a class="phone" href="stomatolog.html" aria-label="Відкрити демо сайту стоматолога">
-        <div class="screen">
-          <div class="bar">Олена Коваль</div>
-          <div class="t"><small>Стоматолог-терапевт</small><strong>Олена Коваль</strong></div>
-          <div class="img" style="background-image:var(--dent)"></div>
-          <div class="b">Записатися у Viber</div>
-        </div>
+        <div class="screen live"><iframe src="stomatolog.html" title="Попередній перегляд: сайт стоматолога" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
       </a>
       <a class="phone" href="uzd.html" aria-label="Відкрити демо сайту центру УЗД">
-        <div class="screen dark">
-          <div class="bar">Центр УЗД</div>
-          <div class="t"><small>Ультразвукова діагностика</small><strong>Висновок у день обстеження</strong></div>
-          <div class="img" style="background-image:var(--uzd)"></div>
-          <div class="b">Записатися у Viber</div>
-        </div>
+        <div class="screen live"><iframe src="uzd.html" title="Попередній перегляд: сайт центру УЗД" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
       </a>
     </div>
   </div>
@@ -151,11 +146,11 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
     <div class="sec-head"><span class="label">Приклади</span><h2>Демо-сайти: відкрийте з телефона</h2></div>
     <div class="works">
       <a class="work" href="stomatolog.html">
-        <div class="pic" style="background-image:var(--dent)"></div>
+        <div class="pic"><div class="mini"><div class="screen live"><iframe src="stomatolog.html" title="Попередній перегляд: сайт стоматолога" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
         <div class="txt"><h3>Стоматолог-терапевт</h3><p>Ім'я й фото лікаря, з чим звертаються, ціни з тим, що входить, запис у Viber, Telegram або дзвінком.</p><span class="go">Відкрити демо →</span></div>
       </a>
       <a class="work" href="uzd.html">
-        <div class="pic" style="background-image:var(--uzd)"></div>
+        <div class="pic"><div class="mini"><div class="screen live"><iframe src="uzd.html" title="Попередній перегляд: сайт центру УЗД" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
         <div class="txt"><h3>Центр УЗД</h3><p>Перелік обстежень, прайс, хто проводить обстеження, підготовка й запис на конкретну годину.</p><span class="go">Відкрити демо →</span></div>
       </a>
     </div>
@@ -207,5 +202,9 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
 <footer><div class="wrap">Сайти для лікарів · Viber +380 67 479 08 38 · Instagram @sajty.likaryam</div></footer>
 
+<script>{const fit=()=>document.querySelectorAll('.live').forEach(el=>{const f=el.querySelector('iframe');const s=el.clientWidth/390;if(!s)return;f.style.transform='scale('+s+')';f.style.height=(el.clientHeight/s)+'px'});
+const ro=new ResizeObserver(fit);ro.observe(document.body);
+document.querySelectorAll('.live iframe').forEach(f=>f.addEventListener('load',()=>{try{const d=f.contentDocument;const a=d.querySelector('body>a[href="index.html"]');if(a)a.remove();const b=d.querySelector('.bar');if(b)b.style.display='none';}catch(e){}}));
+fit();}</script>
 </body>
 </html>
