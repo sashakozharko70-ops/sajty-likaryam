@@ -91,6 +91,19 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 .mini{width:190px;height:100%;border-radius:30px 30px 0 0;background:#101a1f;padding:7px 7px 0}
 .mini .screen{border-radius:24px 24px 0 0;height:100%;width:100%}
 
+.hv11{position:relative;overflow:hidden;background:#0b1514;color:#f3efe6}
+.hv11::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(closest-side,rgba(40,140,124,.35),rgba(11,21,20,0));pointer-events:none}
+.hv11 .wrap{position:relative}
+.hv11 .label{color:#c8a45a}
+.hv11 .label::after{content:"";display:block;width:40px;height:1px;background:#c8a45a;margin-top:14px}
+.hv11 h1{color:#f6f2ea}
+.hv11 .lead{color:#c9d2cf}
+.hv11 .chip{background:transparent;border-color:rgba(200,164,90,.35);color:#f3efe6}.hv11 .chip span{color:#a9b5b1}.hv11 .chip.main{border-color:#c8a45a}
+.hv11 .btn-primary{background:#c8a45a;color:#0b1514}.hv11 .btn-primary:hover{background:#d8b66c;color:#0b1514}
+.hv11 .btn-ghost{background:transparent;color:#f3efe6;border-color:rgba(243,239,230,.3)}
+.hv11 .phone{background:#1d2a28;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(200,164,90,.25)}
+.hv11 .glow{position:absolute;inset:20% 10%;background:radial-gradient(closest-side,rgba(200,164,90,.18),transparent);z-index:0}
+.hv11 .phones{position:relative}.hv11 .phones .phone{position:relative;z-index:1}
 @media (min-width:860px){
   section{padding:96px 0}
   .hero{padding:72px 0 96px}
@@ -114,7 +127,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 </header>
 
 <main>
-<section class="hero">
+<section class="hero hv11">
   <div class="wrap">
     <div class="hero-text">
       <span class="label">Для приватних лікарів і невеликих клінік</span>
@@ -131,14 +144,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
         <a class="btn btn-ghost" href="#works">Подивитися приклади</a>
       </div>
     </div>
-    <div class="phones" aria-label="Приклади сайтів на телефоні">
-      <a class="phone" href="stomatolog.html" aria-label="Відкрити демо сайту стоматолога">
-        <div class="screen live"><iframe src="stomatolog.html" title="Попередній перегляд: сайт стоматолога" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
-      </a>
-      <a class="phone" href="uzd.html" aria-label="Відкрити демо сайту центру УЗД">
-        <div class="screen live"><iframe src="uzd.html" title="Попередній перегляд: сайт центру УЗД" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
-      </a>
-    </div>
+    <div class="phones" aria-label="Приклади сайтів"><span class="glow" aria-hidden="true"></span><a class="phone " href="stomatolog.html" aria-label="Відкрити демо"><div class="screen live"><iframe src="stomatolog.html" title="Демо стоматолога" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a><a class="phone " href="uzd.html" aria-label="Відкрити демо"><div class="screen live"><iframe src="uzd.html" title="Демо УЗД" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a></div>
   </div>
 </section>
 
