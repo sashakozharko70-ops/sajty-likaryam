@@ -119,7 +119,7 @@ section{padding:clamp(64px,9vw,112px) 0}
     </div>
   </div>
   <div class="photo">
-    <div class="pcard"><div><div class="mono">НГ</div><small>тут буде ваше фото</small></div></div>
+    <div class="pcard"><img src="nata.jpg" alt="Наталія Гадевич, лікар-кардіолог і сімейний лікар у Золочеві" style="object-position:50% 30%"></div>
     <div class="w w-yr"><b>21</b><span>рік у медицині</span></div>
     <div class="w w-ecg" aria-hidden="true">
       <div class="h"><span>Кардіограма</span><b>пульс</b></div>
@@ -157,17 +157,17 @@ section{padding:clamp(64px,9vw,112px) 0}
 .cor .ico{background:rgba(255,255,255,.18);color:#fff}
 .cor li{background:rgba(255,255,255,.18);color:#fff}
 .ink{background:var(--teal-dd);color:#fff;border:0}
-.half{grid-column:span 2}.full4{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}
+.half{grid-column:span 2}.tri{grid-column:span 3}.full4{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start}
 .ink p{color:rgba(255,255,255,.78)}
 .ink .ico{background:rgba(255,255,255,.1);color:var(--mint2)}
 .ink li{background:rgba(255,255,255,.1);color:#fff}
-@media(max-width:1020px){.bento{grid-template-columns:1fr 1fr}.big{grid-row:span 1}}
+@media(max-width:1020px){.bento{grid-template-columns:1fr 1fr}.big{grid-row:span 1}.tri{grid-column:1/-1}}
 @media(max-width:620px){.bento{grid-template-columns:1fr}.big,.wide,.half,.full4{grid-column:span 1}.full4{flex-direction:column;align-items:flex-start}.big .art{width:200px;opacity:.35}}
 </style>
 <section class="bento-sec" id="poslugy"><div class="wrap">
   <div class="bhead">
     <div><span class="tag"><i></i>Послуги</span><h2>Допомога для вас і вашої родини</h2></div>
-    <p>ЕКГ, холтер і портативне УЗД прямо в кабінеті, а за потреби виїзд додому. Обстеження лише за показаннями.</p>
+    <p>ЕКГ, холтер, портативне УЗД і аналізи крові прямо в кабінеті, а за потреби виїзд додому. Обстеження лише за показаннями.</p>
   </div>
   <div class="bento">
     <article class="bx big">
@@ -190,7 +190,7 @@ section{padding:clamp(64px,9vw,112px) 0}
     </article>
     <article class="bx cor">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9 3h6"/></svg></div>
-      <div><h3>Холтер на 24 години</h3><p>Добове моніторування ЕКГ: серце під наглядом удома, у звичному ритмі дня.</p></div>
+      <div><h3>Холтер ЕКГ і холтер АТ</h3><p>Два апарати для добового моніторування: ЕКГ і артеріального тиску. Серце й тиск під наглядом удома, у звичному ритмі дня.</p></div>
     </article>
     <article class="bx">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l-1 6H9z"/><path d="M12 10v4"/><path d="M6 20a6 6 0 0 1 12 0"/></svg></div>
@@ -204,6 +204,23 @@ section{padding:clamp(64px,9vw,112px) 0}
     <article class="bx">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2l4 4M17 7l-9.5 9.5L5 19l-1-1 2.5-2.5L16 6"/><path d="M14 4l6 6"/></svg></div>
       <div><h3>Вакцинація</h3><p>Щеплення від дифтерії та грипу.</p></div>
+    </article>
+    <article class="bx tri cor">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><h3>Аналізи крові на місці</h3><p>Власний гемоаналізатор і апарат для глікованого гемоглобіну: загальний аналіз крові та HbA1c роблю прямо в кабінеті, без походів у лабораторію.</p>
+      <ul><li>Загальний аналіз крові</li><li>Глікований гемоглобін</li></ul></div>
+    </article>
+    <article class="bx m-full">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 1 1 10 0c0 3-2 4-3 5.5S13 19 11 19a3 3 0 0 1-3-3"/><circle cx="17.5" cy="16.5" r="1.5"/></svg></div>
+      <div><h3>Проколювання вух</h3><p>Пістолетом, стерильне приладдя в наявності.</p></div>
+    </article>
+    <article class="bx half">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.6 1.6 0 0 1 2.6-1.8L7 13.5"/></svg></div>
+      <div><h3>Масаж</h3><p>У кабінеті проводиться масаж. Час і вартість уточнюйте при записі.</p></div>
+    </article>
+    <article class="bx half wide">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10 7.5h.01M14 9h.01M12 6h.01"/></svg></div>
+      <div><h3>Дерматолог-алерголог</h3><p>Консультація дерматолога-алерголога тут, у кабінеті. Шкіра, висипання, алергія.</p></div>
     </article>
     <article class="bx ink full4">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
@@ -238,7 +255,7 @@ section{padding:clamp(64px,9vw,112px) 0}
     <p>Серце працює в звʼязці з тиском, судинами й обміном речовин. Тому я дивлюся на картину загалом.</p>
     <div class="olist">
       <div><i>1</i><span><b>Тиск</b><span>Чи немає гіпертонії, як тиск поводиться вдень і при навантаженні</span></span></div>
-      <div><i>2</i><span><b>Ритм серця</b><span>Перебої, прискорене чи повільне серцебиття. ЕКГ і холтер на 24 години</span></span></div>
+      <div><i>2</i><span><b>Ритм серця</b><span>Перебої, прискорене чи повільне серцебиття. ЕКГ, холтер ЕКГ і холтер тиску</span></span></div>
       <div><i>3</i><span><b>Судини й холестерин</b><span>Ризик атеросклерозу за аналізами і способом життя</span></span></div>
       <div><i>4</i><span><b>Цукор і вага</b><span>Обмін речовин сильно впливає на серце</span></span></div>
     </div>
@@ -322,7 +339,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .q span{display:block;margin-top:10px;font-size:14px;opacity:.75}
 .side{display:grid;gap:16px}
 .ph2{aspect-ratio:16/11;border-radius:30px;background:linear-gradient(150deg,var(--mint),var(--mint2));display:grid;place-items:center;text-align:center;color:var(--teal);font-weight:600}
-.ph2 .mono{font-family:Unbounded,sans-serif;font-size:64px;line-height:1}
+.ph2{overflow:hidden}.ph2 img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}.ph2 .mono{font-family:Unbounded,sans-serif;font-size:64px;line-height:1}
 .yr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .yr div{padding:18px;border-radius:20px;background:var(--sand)}
 .yr b{display:block;font-family:Unbounded,sans-serif;font-size:20px;color:var(--teal)}
@@ -346,7 +363,7 @@ section{padding:clamp(64px,9vw,112px) 0}
       <div class="q">«Спочатку консультація з лікарем, потім обстеження за показаннями. Здоровʼя — це не про кількість зданих аналізів, а про правильний підхід.»<span>Наталія Гадевич</span></div>
     </div>
     <div class="side">
-      <div class="ph2"><div><div class="mono">НГ</div><small>тут буде ваше фото</small></div></div>
+      <div class="ph2"><img src="img/za-stolom.jpg" alt="Наталія Гадевич у своєму кабінеті" loading="lazy" style="object-position:50% 25%"></div>
       <div class="yr">
         <div><b>2005</b><span>терапевт: Гологори, Золочівська ЦРЛ</span></div>
         <div><b>2018</b><span>лікар загальної практики — сімейної медицини</span></div>
@@ -453,10 +470,34 @@ section{padding:clamp(64px,9vw,112px) 0}
 <section class="cb" id="kabinet"><div class="wrap">
   <div class="cbtop">
     <div><span class="tag"><i></i>Кабінет</span><h2>Кабінет сімейного лікаря</h2></div>
-    <p>Приватний кабінет у центрі Золочева, на площі Вічевій. ЕКГ, холтер і портативне УЗД тут, на місці.</p>
+    <p>Приватний кабінет у центрі Золочева, на площі Вічевій. ЕКГ, холтер, портативне УЗД, загальний аналіз крові та глікований гемоглобін тут, на місці.</p>
   </div>
-  <div class="cbg"><div class="pp">фото кабінету</div><div class="pp">фото кабінету</div><div class="pp">фото кабінету</div></div>
+  <div class="cbg gal"><figure class="pp"><img src="img/kabinet.jpg" alt="Рецепція кабінету" loading="lazy"><figcaption>Кабінет сімейного лікаря</figcaption></figure><figure class="pp tall"><img src="img/kholtery.jpg" alt="Холтер ЕКГ і холтер артеріального тиску" loading="lazy"><figcaption>Холтер ЕКГ і холтер АТ</figcaption></figure><figure class="pp"><img src="img/mindray.jpg" alt="Гемоаналізатор Mindray BC-20s для загального аналізу крові" loading="lazy"><figcaption>Гемоаналізатор Mindray BC-20s</figcaption></figure><figure class="pp"><img src="img/biohermes.jpg" alt="Аналізатор глікованого гемоглобіну BioHermes" loading="lazy"><figcaption>Аналізатор глікованого гемоглобіну</figcaption></figure><figure class="pp"><img src="img/pryiom.jpg" alt="Наталія Гадевич на прийомі в кабінеті" loading="lazy" style="object-position:50% 20%"><figcaption>На прийомі</figcaption></figure><figure class="pp"><img src="img/ochikuvannia.jpg" alt="Зона очікування для пацієнтів" loading="lazy"><figcaption>Зона очікування</figcaption></figure><figure class="pp w2"><img src="img/ekg.jpg" alt="Електрокардіограф у кабінеті" loading="lazy"><figcaption>Електрокардіограф</figcaption></figure></div>
 </div></section>
+<section class="vids" id="video"><div class="wrap">
+  <div class="cbtop">
+    <div><span class="tag"><i></i>Відео</span><h2>Корисні поради від лікаря</h2></div>
+    <p>Наталія знімає короткі відео про здоров’я: просто і без складних термінів. Більше роликів в Instagram <a href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener">@dr.gadevych</a>.</p>
+  </div>
+  <div class="vrow"><a class="vc" href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener"><img src="img/video-1081.jpg" alt="Болить поперек: що робити" loading="lazy"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Болить поперек: що робити</b></a><a class="vc" href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener"><img src="img/video-0705.jpg" alt="Алергія: звідки вона береться" loading="lazy"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Алергія: звідки вона береться</b></a><a class="vc" href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener"><img src="img/video-7944.jpg" alt="Холестерин: коли варто хвилюватись" loading="lazy"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Холестерин: коли варто хвилюватись</b></a><a class="vc" href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener"><img src="img/video-9977.jpg" alt="Хелікобактер: на що звернути увагу" loading="lazy"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Хелікобактер: на що звернути увагу</b></a><a class="vc" href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener"><img src="img/video-3547.jpg" alt="Що обличчя може підказати про здоров’я" loading="lazy"><span class="vp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><b>Що обличчя може підказати про здоров’я</b></a></div>
+</div></section>
+<style id="vid-css">
+.vids{padding:20px 0 90px}
+.vids .cbtop{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:32px}
+.vids .cbtop p{max-width:460px;margin:0}
+@media(max-width:860px){.vids .cbtop{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:22px}}
+.vrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.vc{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#e6f2f4;color:#fff;text-decoration:none;box-shadow:0 14px 34px -18px rgba(7,63,79,.45)}
+.vc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vc:hover img{transform:scale(1.05)}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,63,79,0) 45%,rgba(7,63,79,.88))}
+.vc b{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font-size:15px;line-height:1.3;font-weight:700}
+.vp{position:absolute;top:12px;right:12px;z-index:1;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:#0e8a96;display:grid;place-items:center}
+.vp svg{width:18px;height:18px;margin-left:2px}
+@media(max-width:1020px){.vrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.vids{padding:8px 0 56px}.vrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px}.vc{flex:0 0 62%;scroll-snap-align:start}}
+</style>
+
 
 <style>
 .ct{padding-bottom:clamp(64px,9vw,112px)}
@@ -502,17 +543,21 @@ section{padding:clamp(64px,9vw,112px) 0}
       <button type="button" aria-pressed="true">Кардіолог</button>
       <button type="button" aria-pressed="false">Сімейний лікар</button>
       <button type="button" aria-pressed="false">ЕКГ</button>
-      <button type="button" aria-pressed="false">Холтер на 24 години</button>
+      <button type="button" aria-pressed="false">Холтер ЕКГ / АТ</button>
       <button type="button" aria-pressed="false">Виклик додому</button>
       <button type="button" aria-pressed="false">Вакцинація</button>
       <button type="button" aria-pressed="false">Скринінг 40+</button>
+      <button type="button" aria-pressed="false">Аналізи крові</button>
+      <button type="button" aria-pressed="false">Проколювання вух</button>
+      <button type="button" aria-pressed="false">Масаж</button>
+      <button type="button" aria-pressed="false">Дерматолог-алерголог</button>
       <button type="button" aria-pressed="false">Підписати декларацію</button>
     </div>
     <div class="bkgo">
       <a class="btn b-coral" id="goViber" href="viber://chat?number=%2B380672800308"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.9 2 3 5.4 3 10.3c0 2.7 1.2 4.6 3 5.9V21l3.4-2.4c.8.2 1.7.3 2.6.3 5.1 0 9-3.4 9-8.6S17.1 2 12 2z"/></svg>Записатися у Viber</a>
       <a class="btn b-line" href="tel:+380672800308"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Подзвонити 067 280 03 08</a>
     </div>
-    <p class="bkh">Прийом з 9:00 до 19:00. Можна також написати в Instagram <a href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener">@dr.gadevych</a></p>
+    <p class="bkh"><a class="btn b-line" style="min-height:48px;margin-bottom:12px" href="https://helsi.me/doctor/6a7173ac-8c4c-44aa-aa63-4e9a9d71994f" target="_blank" rel="noopener">Онлайн-запис через Helsi</a><br>Прийом з 9:00 до 19:00. Можна також написати в Instagram <a href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener">@dr.gadevych</a></p>
   </div>
 </div></section>
 
@@ -525,7 +570,7 @@ section{padding:clamp(64px,9vw,112px) 0}
       <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><small>Запис, телефон і Viber</small><a href="tel:+380672800308">067 280 03 08</a><small>також: 096 137 52 48, 067 928 22 30</small></div></div>
       <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Години прийому</small><span class="v">з 9:00 до 19:00</span><small>за попереднім записом</small></div></div>
       <div class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><div><small>Instagram, запис у Direct</small><a href="https://www.instagram.com/dr.gadevych/" target="_blank" rel="noopener">@dr.gadevych</a></div></div>
-      <div class="cbtn"><a class="btn b-coral" href="viber://chat?number=%2B380672800308">Написати у Viber</a><a class="btn b-wline" href="tel:+380672800308">Подзвонити</a></div>
+      <div class="cbtn"><a class="btn b-coral" href="viber://chat?number=%2B380672800308">Написати у Viber</a><a class="btn b-wline" href="tel:+380672800308">Подзвонити</a><a class="btn b-wline" href="https://helsi.me/doctor/6a7173ac-8c4c-44aa-aa63-4e9a9d71994f" target="_blank" rel="noopener">Запис через Helsi</a></div>
       <p class="cnote">Інформація на сайті не замінює консультацію лікаря.</p>
     </div>
     <div class="map">
@@ -584,7 +629,7 @@ footer a{color:var(--teal)}
   const SHEET_CSV='';
   const PRICES=[
     ['Прийом за декларацією','Для пацієнтів із підписаною декларацією','безоплатно'],
-    ['Платний прийом','Консультація без декларації','від 200 грн'],
+    ['Прийом сімейного лікаря','Без декларації. Онлайн-запис через Helsi','від 300 грн'],
     ['Національний скринінг 40+','Оплата з Дія.Картки','2000 грн']
   ];
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -605,6 +650,26 @@ footer a{color:var(--teal)}
   window.addEventListener('scroll',f,{passive:true});f();
 }
 </script>
+<style id="gal-css">
+.gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px}
+.gal .pp{position:relative;margin:0;overflow:hidden;aspect-ratio:auto;background:#e6f2f4}
+.gal .pp:first-child{grid-column:span 2;grid-row:span 2}
+.gal .pp.tall{grid-row:span 2}
+.gal .pp.w2{grid-column:span 2}
+.gal .pp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal .pp:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;right:12px;padding:7px 12px;border-radius:12px;background:rgba(7,63,79,.78);color:#fff;font-size:13.5px;font-weight:600;backdrop-filter:blur(6px);width:fit-content;max-width:calc(100% - 24px)}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}}
+</style>
+<style id="photo-fix">
+.photo .w-ecg{bottom:-7%;left:-2%;width:min(58%,250px)}
+.photo .w-dec{left:-3%;right:auto;top:9%;bottom:auto}
+@media(max-width:640px){
+  .photo{aspect-ratio:1/1}
+  .pcard img{object-position:50% 42%!important}
+  .w-dec{top:12px;bottom:auto;left:12px}
+}
+</style>
 <style id="mobile-fix">
 @media(max-width:640px){
   section{padding:46px 0}
@@ -617,19 +682,19 @@ footer a{color:var(--teal)}
   .lead{font-size:16px}
   .hbtns{margin-top:20px;gap:10px}
   .trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:20px;font-size:13.5px}
-  .photo{aspect-ratio:4/3;width:100%;margin-top:6px}
+  .photo{aspect-ratio:1/1;width:100%;margin-top:6px}
   .pcard{inset:0;border-radius:28px}
   .pcard .mono{font-size:64px}
   .w{padding:10px 14px;border-radius:16px}
   .w-ecg{display:none}
   .w-yr{right:12px;top:12px}
   .w-yr b{font-size:22px}.w-yr span{font-size:12px}
-  .w-dec{left:12px;right:auto;bottom:12px;gap:10px}
+  .w-dec{left:12px;right:auto;top:12px;bottom:auto;gap:10px}
   .w-dec b{font-size:19px}.w-dec span{font-size:12px}
   /* services: compact, small tiles in 2 columns */
   .bhead{margin-bottom:20px;gap:10px}
   .bento{grid-template-columns:1fr 1fr;gap:10px}
-  .big,.wide,.half,.full4{grid-column:1/-1}
+  .big,.wide,.half,.full4,.tri,.m-full{grid-column:1/-1}
   .bento .bx,.bento .big{min-height:0}
   .bx{padding:18px;border-radius:22px;gap:10px;justify-content:flex-start}
   .bx h3{font-size:17px;line-height:1.25}
@@ -671,13 +736,15 @@ footer a{color:var(--teal)}
   .rg,.cbg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
   .rc{flex:0 0 78%;min-height:0;padding:18px;scroll-snap-align:start}
   .pp{flex:0 0 78%;aspect-ratio:4/3;scroll-snap-align:start}
+  .gal .pp:first-child{grid-column:auto;grid-row:auto}
+  .gal .pp{aspect-ratio:4/3}
   .cbg{margin-top:20px}
   /* booking */
   .svcs{gap:8px;margin-top:18px}
   .svcs button{min-height:52px;font-size:14.5px;padding:8px;border-radius:14px}
   .bkgo .btn{min-height:54px;font-size:16px;padding:0 16px;white-space:nowrap}
   .map{min-height:220px}
-  .bento .half{order:1}.bento .full4{order:2}
+  .bento .half,.bento .tri{order:1}.bento .full4{order:2}
   .fgrid{margin-top:20px;gap:8px}
   .fc{padding:16px 18px!important;border-radius:18px!important;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:start}
   .fc .num{font-size:24px!important;margin:0!important;grid-row:span 2;line-height:1.1}
