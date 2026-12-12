@@ -605,5 +605,86 @@ footer a{color:var(--teal)}
   window.addEventListener('scroll',f,{passive:true});f();
 }
 </script>
+<style id="mobile-fix">
+@media(max-width:640px){
+  section{padding:46px 0}
+  h2{font-size:26px;line-height:1.15}
+  .tag{font-size:12.5px}
+  /* hero */
+  .hero{padding:22px 0 30px}
+  .hero h1{font-size:40px;margin:14px 0 8px}
+  .role{font-size:17px;margin-bottom:12px}
+  .lead{font-size:16px}
+  .hbtns{margin-top:20px;gap:10px}
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:20px;font-size:13.5px}
+  .photo{aspect-ratio:4/3;width:100%;margin-top:6px}
+  .pcard{inset:0;border-radius:28px}
+  .pcard .mono{font-size:64px}
+  .w{padding:10px 14px;border-radius:16px}
+  .w-ecg{display:none}
+  .w-yr{right:12px;top:12px}
+  .w-yr b{font-size:22px}.w-yr span{font-size:12px}
+  .w-dec{left:12px;right:auto;bottom:12px;gap:10px}
+  .w-dec b{font-size:19px}.w-dec span{font-size:12px}
+  /* services: compact, small tiles in 2 columns */
+  .bhead{margin-bottom:20px;gap:10px}
+  .bento{grid-template-columns:1fr 1fr;gap:10px}
+  .big,.wide,.half,.full4{grid-column:1/-1}
+  .bento .bx,.bento .big{min-height:0}
+  .bx{padding:18px;border-radius:22px;gap:10px;justify-content:flex-start}
+  .bx h3{font-size:17px;line-height:1.25}
+  .big h3{font-size:21px}
+  .bx p,.big p{font-size:14px;margin-top:5px;line-height:1.45}
+  .bx .ico{width:42px;height:42px;border-radius:13px}
+  .bx .ico svg{width:22px;height:22px}
+  .bx ul{margin-top:8px;gap:6px}
+  .bx li{font-size:12.5px;padding:5px 10px}
+  .big .art{display:none}
+  .bento .full4{padding:18px}
+  /* cardiology diagram */
+  .orb{max-width:330px}
+  /* prices */
+  .prow{padding:16px 18px;gap:6px}
+  /* about */
+  .agrid .txt p{font-size:15.5px}
+  .q{padding:18px 20px;font-size:16.5px;margin-top:18px}
+  .ph2{aspect-ratio:16/8;border-radius:22px}
+  .ph2 .mono{font-size:44px}
+  .yr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .yr div{padding:12px 10px;border-radius:16px}
+  .yr b{font-size:16px}.yr span{font-size:12px}
+  .ed{margin-top:30px}
+  .ed h3{font-size:17px;margin-bottom:12px}
+  .chips{grid-template-columns:1fr;gap:6px}
+  .chips div{padding:10px 14px;border-radius:14px;display:flex;gap:10px;align-items:baseline}
+  .chips b{flex:none;margin:0;font-size:11.5px;padding:2px 8px}
+  .chips span{font-size:13.5px;font-weight:600}
+  /* patient path */
+  .st{grid-template-columns:44px 1fr;gap:12px;padding:14px 16px;border-radius:18px}
+  .st .n{width:44px;height:44px;border-radius:14px;font-size:16px}
+  .st p{font-size:14px}
+  /* symptoms */
+  .wh h2{margin-bottom:20px}
+  .sy{gap:8px}
+  .sy div{padding:16px 18px;border-radius:18px}
+  /* reviews + cabinet photos: horizontal swipe instead of tall stack */
+  .rg,.cbg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .rc{flex:0 0 78%;min-height:0;padding:18px;scroll-snap-align:start}
+  .pp{flex:0 0 78%;aspect-ratio:4/3;scroll-snap-align:start}
+  .cbg{margin-top:20px}
+  /* booking */
+  .svcs{gap:8px;margin-top:18px}
+  .svcs button{min-height:52px;font-size:14.5px;padding:8px;border-radius:14px}
+  .bkgo .btn{min-height:54px;font-size:16px;padding:0 16px;white-space:nowrap}
+  .map{min-height:220px}
+  .bento .half{order:1}.bento .full4{order:2}
+  .fgrid{margin-top:20px;gap:8px}
+  .fc{padding:16px 18px!important;border-radius:18px!important;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:start}
+  .fc .num{font-size:24px!important;margin:0!important;grid-row:span 2;line-height:1.1}
+  .fc h3{font-size:16.5px!important;margin:0!important}
+  .fc p{font-size:14px!important;margin-top:4px!important}
+  .famtop{gap:10px!important}
+}
+</style>
 </body>
 </html>
