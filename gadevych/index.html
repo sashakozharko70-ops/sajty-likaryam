@@ -215,11 +215,7 @@ section{padding:clamp(64px,9vw,112px) 0}
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 1 1 10 0c0 3-2 4-3 5.5S13 19 11 19a3 3 0 0 1-3-3"/><circle cx="17.5" cy="16.5" r="1.5"/></svg></div>
       <div><h3>Проколювання вух</h3><p>Пістолетом, стерильне приладдя в наявності.</p></div>
     </article>
-    <article class="bx half">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v4"/><path d="M10 10V4.5a1.5 1.5 0 0 1 3 0V10"/><path d="M13 10V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-2.7L3.5 14a1.6 1.6 0 0 1 2.6-1.8L7 13.5"/></svg></div>
-      <div><h3>Масаж</h3><p>У кабінеті проводиться масаж. Час і вартість уточнюйте при записі.</p></div>
-    </article>
-    <article class="bx half wide">
+    <article class="bx half wide" style="grid-column:1/-1">
       <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10 7.5h.01M14 9h.01M12 6h.01"/></svg></div>
       <div><h3>Дерматолог-алерголог</h3><p>Консультація дерматолога-алерголога тут, у кабінеті. Шкіра, висипання, алергія.</p></div>
     </article>
@@ -442,17 +438,6 @@ section{padding:clamp(64px,9vw,112px) 0}
 .rnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-top:18px;font-size:13.5px;color:var(--muted)}
 @media(max-width:900px){.rg{grid-template-columns:1fr}}
 </style>
-<section class="rv" id="vidguky"><div class="wrap">
-  <span class="tag"><i></i>Відгуки</span>
-  <h2>Що кажуть пацієнти</h2>
-  <div class="rg">
-    <div class="rc"><span class="s">★★★★★</span><p>Тут буде відгук вашого пацієнта.</p><b>Імʼя пацієнта</b></div>
-    <div class="rc"><span class="s">★★★★★</span><p>Тут буде відгук вашого пацієнта.</p><b>Імʼя пацієнта</b></div>
-    <div class="rc"><span class="s">★★★★★</span><p>Тут буде відгук вашого пацієнта.</p><b>Імʼя пацієнта</b></div>
-  </div>
-  <div class="rnote"><span>Чернетка: сюди додамо 3–5 справжніх відгуків, які надішле лікар.</span><a class="btn b-line" href="https://helsi.me/doctor/6a7173ac-8c4c-44aa-aa63-4e9a9d71994f" target="_blank" rel="noopener">Оцінки пацієнтів на Helsi</a></div>
-</div></section>
-
 <style>
 .cb{background:#fff}
 .cbg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
@@ -543,7 +528,6 @@ section{padding:clamp(64px,9vw,112px) 0}
       <button type="button" aria-pressed="false">Скринінг 40+</button>
       <button type="button" aria-pressed="false">Аналізи крові</button>
       <button type="button" aria-pressed="false">Проколювання вух</button>
-      <button type="button" aria-pressed="false">Масаж</button>
       <button type="button" aria-pressed="false">Дерматолог-алерголог</button>
       <button type="button" aria-pressed="false">Підписати декларацію</button>
     </div>
