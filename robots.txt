@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sajty-likaryam.vercel.app/sitemap.xml
