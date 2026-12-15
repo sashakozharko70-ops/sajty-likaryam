@@ -62,6 +62,7 @@ section{padding:64px 0}
 .work h3{font-size:22px;line-height:28px}
 .work p{color:var(--muted);font-size:16px;line-height:25px}
 .work .go{color:var(--brand);font-weight:600;margin-top:4px}
+.badge{align-self:flex-start;background:var(--brand);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .note{font-size:14px;line-height:21px;color:var(--muted);margin-top:16px}
 
 .inc{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -111,6 +112,9 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
   .hero h1{font-size:46px;line-height:52px}
   .sec-head h2,.contact h2{font-size:34px;line-height:40px}
   .works{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work.real{grid-column:1/-1;flex-direction:row}
+  .work.real .pic{flex:0 0 55%}
+  .work.real .txt{justify-content:center;padding:28px 32px}
   .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .contact .wrap{grid-template-columns:1.2fr 1fr;align-items:center}
@@ -150,8 +154,12 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
 <section id="works" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Приклади</span><h2>Демо-сайти: відкрийте з телефона</h2></div>
+    <div class="sec-head"><span class="label">Приклади</span><h2>Роботи і демо-сайти: відкрийте з телефона</h2></div>
     <div class="works">
+      <a class="work real" href="https://gadevych.vercel.app/">
+        <div class="pic"><div class="mini"><div class="screen live"><iframe src="gadevych/" title="Попередній перегляд: сайт сімейного лікаря Наталії Гадевич" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
+        <div class="txt"><span class="badge">Реальний клієнт</span><h3>Наталія Гадевич — сімейний лікар, Золочів</h3><p>Готовий сайт клієнта, грудень 2026: фото лікаря, послуги й ціни, кардіологія та УЗД, запис дзвінком або у Viber. Сайт уже знаходиться в Google.</p><span class="go">Відкрити сайт →</span></div>
+      </a>
       <a class="work" href="stomatolog.html">
         <div class="pic"><div class="mini"><div class="screen live"><iframe src="stomatolog.html" title="Попередній перегляд: сайт стоматолога" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
         <div class="txt"><h3>Стоматолог-терапевт</h3><p>Ім'я й фото лікаря, з чим звертаються, ціни з тим, що входить, запис у Viber, Telegram або дзвінком.</p><span class="go">Відкрити демо →</span></div>
@@ -161,7 +169,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
         <div class="txt"><h3>Центр УЗД</h3><p>Перелік обстежень, прайс, хто проводить обстеження, підготовка й запис на конкретну годину.</p><span class="go">Відкрити демо →</span></div>
       </a>
     </div>
-    <p class="note">Це демо-шаблони: фото з вільного фотостоку Pexels, дані в [дужках]. На вашому сайті будуть ваші фото, ціни, відгуки й контакти.</p>
+    <p class="note">Стоматолог і центр УЗД — демо-шаблони: фото з вільного фотостоку Pexels, дані в [дужках]. На вашому сайті будуть ваші фото, ціни, відгуки й контакти.</p>
   </div>
 </section>
 
