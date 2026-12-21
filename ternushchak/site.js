@@ -50,17 +50,49 @@ function showPrices() {
 tabs.forEach(t => t.onclick = () => { cur = t.dataset.t; ps.value = ''; history.replaceState(null, '', '#' + cur); showPrices() });
 if (ps) { ps.oninput = showPrices; showPrices() }
 
-/* онлайн запис -> Viber */
-const f = document.getElementById('f');
-if (f) {
-  const q = new URLSearchParams(location.search).get('p'); const sel = document.getElementById('p');
-  if (q) { let o = [...sel.options].find(x => x.text === q); if (!o) { o = new Option(q, q); sel.add(o, 1) } sel.value = o.value || o.text }
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (!f.n.value.trim() || f.t.value.replace(/\D/g, '').length < 10) { f.t.setCustomValidity(f.t.value.replace(/\D/g, '').length < 10 ? 'Вкажіть номер телефону' : ''); f.reportValidity(); f.t.setCustomValidity(''); return }
-    const txt = `Добрий день! Хочу записатися.\nІм'я: ${f.n.value.trim()}\nТелефон: ${f.t.value.trim()}\nПослуга: ${sel.value || 'консультація'}` + (f.c.value.trim() ? `\nКоментар: ${f.c.value.trim()}` : '');
+/* онлайн запис: майстер з кроками -> Viber */
+const bk = document.getElementById('bk');
+if (bk && window.BK) {
+  const D = window.BK, st = {cat: null, svc: new Set(), day: null, time: null, step: 1, hist: []};
+  const $ = id => document.getElementById(id);
+  const panes = [...bk.querySelectorAll('.bk-pane[data-p]')], steps = [...bk.querySelectorAll('.bk-steps li')];
+  const go = n => { if (n !== st.step) st.hist.push(st.step); st.step = n; panes.forEach(p => p.hidden = +p.dataset.p !== n); $('bkok').hidden = true;
+    steps.forEach(l => { const k = +l.dataset.s; l.classList.toggle('cur', k === n); l.classList.toggle('ok', k < n) });
+    $('bkbar').style.width = (n - 1) / 3 * 100 + '%'; if (n === 4) sum(); bk.scrollIntoView({behavior: rm ? 'auto' : 'smooth', block: 'start'}) };
+  $('bkcats').innerHTML = D.map((c, i) => `<button type="button" class="bk-cat" data-i="${i}"><b>${c.cn}</b><small>${c.s.length} послуг</small></button>`).join('');
+  const list = () => { const c = D[st.cat]; $('bklist').innerHTML = `<p class="bk-h">${c.cn}</p>` + c.s.map(x => `<label class="bk-opt"><input type="checkbox" value="${x.n.replace(/"/g, '&quot;')}"${st.svc.has(x.n) ? ' checked' : ''}><span>${x.n}</span><small>${x.f}</small></label>`).join('') + `<label class="bk-opt"><input type="checkbox" value="Консультація лікаря"${st.svc.has('Консультація лікаря') ? ' checked' : ''}><span>Ще не знаю, потрібна консультація</span><small>лікар підкаже</small></label>`;
+    $('bklist').querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? st.svc.add(i.value) : st.svc.delete(i.value); $('to3').disabled = !st.svc.size }); $('to3').disabled = !st.svc.size };
+  $('bkcats').querySelectorAll('.bk-cat').forEach(b => b.onclick = () => { if (st.cat !== +b.dataset.i) st.svc.clear(); st.cat = +b.dataset.i; $('bkcats').querySelectorAll('.bk-cat').forEach(x => x.classList.toggle('on', x === b)); list(); go(2) });
+  const wd = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], mn = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+  const days = []; const t0 = new Date(); for (let i = 0; days.length < 12; i++) { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i); if (d.getDay() === 0) continue; days.push(d) }
+  const dl = d => `${wd[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]}`;
+  $('bkdays').innerHTML = days.map((d, i) => `<button type="button" class="bk-day" data-i="${i}"><small>${i === 0 && d.getDate() === t0.getDate() ? 'сьогодні' : wd[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small></button>`).join('');
+  const TIMES = ['Зранку, 9:00–12:00', 'Вдень, 12:00–15:00', 'Ввечері, 15:00–19:00', 'Будь-який час'];
+  $('bktimes').innerHTML = TIMES.map(t => `<button type="button" class="bk-time" data-t="${t}">${t}</button>`).join('');
+  const chk3 = () => { $('to4').disabled = !($('anyday').checked || (st.day !== null && st.time)) };
+  $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
+  $('bktimes').querySelectorAll('.bk-time').forEach(b => b.onclick = () => { st.time = b.dataset.t; $('anyday').checked = false; $('bktimes').querySelectorAll('.bk-time').forEach(x => x.classList.toggle('on', x === b)); chk3() });
+  $('anyday').onchange = () => { if ($('anyday').checked) { st.day = null; st.time = null; bk.querySelectorAll('.bk-day,.bk-time').forEach(x => x.classList.remove('on')) } chk3() };
+  chk3();
+  bk.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (b.dataset.none) { st.cat = null; st.svc = new Set(['Консультація лікаря']) } go(+b.dataset.go) }));
+  bk.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => go(st.cat === null ? 1 : 2)));
+  const when = () => $('anyday').checked || st.day === null ? 'будь-який день, найближчий вільний час' : `${dl(days[st.day])}, ${st.time.toLowerCase()}`;
+  const what = () => [...st.svc].join(', ') || 'консультація';
+  function sum() { $('bksum').innerHTML = `<div><span>Напрямок</span><b>${st.cat === null ? 'консультація лікаря' : D[st.cat].cn}</b></div><div><span>Послуги</span><b>${what()}</b></div><div><span>Коли</span><b>${when()}</b></div>` }
+  // переданий ?p=Послуга
+  const q = new URLSearchParams(location.search).get('p');
+  if (q) { let hit = -1; D.forEach((c, i) => { if (c.cn === q || c.s.some(x => x.n === q || q.startsWith(x.n))) hit = i });
+    if (hit >= 0) { st.cat = hit; const sv = D[hit].s.find(x => x.n === q || q.startsWith(x.n)); st.svc.add(sv ? (D[hit].s.some(x => x.n === q) ? q : sv.n) : 'Консультація лікаря'); if (q !== D[hit].cn && !D[hit].s.some(x => x.n === q)) st.svc.add(q); $('bkcats').querySelector(`[data-i="${hit}"]`).classList.add('on'); list(); go(2) }
+    else { st.svc.add(q); go(3) } }
+  bk.addEventListener('submit', async e => {
+    e.preventDefault(); const n = $('bn'), t = $('bt');
+    if (!n.value.trim()) { n.reportValidity(); n.focus(); return }
+    if (t.value.replace(/\D/g, '').length < 10) { t.setCustomValidity('Вкажіть номер телефону'); t.reportValidity(); t.setCustomValidity(''); return }
+    const how = bk.querySelector('input[name=how]:checked').value;
+    const txt = `Добрий день! Хочу записатися в Ternushchak Clinic.\nПослуга: ${what()}\nКоли зручно: ${when()}\nІм'я: ${n.value.trim()}\nТелефон: ${t.value.trim()}\nЗв'язатися: ${how}` + ($('bfirst').checked ? '\nУ клініці вперше.' : '') + ($('bc').value.trim() ? `\nКоментар: ${$('bc').value.trim()}` : '');
     try { await navigator.clipboard.writeText(txt) } catch (_) {}
-    document.getElementById('ok').hidden = false;
+    $('bktxt').textContent = txt; panes.forEach(p => p.hidden = true); $('bkok').hidden = false; $('bkbar').style.width = '100%'; steps.forEach(l => l.classList.add('ok'));
+    $('bkcopy').onclick = async () => { try { await navigator.clipboard.writeText(txt); $('bkcopy').textContent = 'Скопійовано' } catch (_) {} };
     location.href = 'viber://chat?number=' + encodeURIComponent(VIBER_NUM) + '&draft=' + encodeURIComponent(txt);
   });
 }

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Онлайн запис — Ternushchak Clinic, Ужгород</title>
-<meta name="description" content="Запишіться на консультацію до лікаря Тернущака в Ужгороді: Viber, телефон або онлайн-заявка.">
+<meta name="description" content="Онлайн запис до лікаря Тернущака в Ужгороді: оберіть напрямок, послугу, зручний день і час.">
 <meta property="og:title" content="Онлайн запис — Ternushchak Clinic, Ужгород">
-<meta property="og:description" content="Запишіться на консультацію до лікаря Тернущака в Ужгороді: Viber, телефон або онлайн-заявка.">
+<meta property="og:description" content="Онлайн запис до лікаря Тернущака в Ужгороді: оберіть напрямок, послугу, зручний день і час.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ternushchak Clinic">
 <meta name="theme-color" content="#1a1c1f">
@@ -29,20 +29,49 @@
 </div></header>
 <main>
 <div class="pagehead"><div class="wrap"><h1>Онлайн запис</h1><p class="crumbs"><a href="index.html">Головна</a> » Онлайн запис</p></div></div>
-<section><div class="wrap two">
-<form class="card form" id="f" novalidate>
-<h2>Залиште заявку</h2><p class="mute">Заповніть форму, і заявка відкриється у Viber, лишиться тільки натиснути «Надіслати».</p>
-<label>Ім'я *<input name="n" required autocomplete="name"></label>
-<label>Номер телефону *<input name="t" type="tel" required autocomplete="tel" placeholder="0__ ___ __ __"></label>
-<label>Що вас цікавить?<select name="p" id="p"><option value="">Ще не знаю, потрібна консультація</option><option>Консультація дерматолога</option><option>Лікування акне і вугрів</option><option>Розацеа, демодекоз, ринофіма</option><option>Екзема, псоріаз, лишай</option><option>Грибкові ураження шкіри і нігтів</option><option>Фурункули, запалення, видалення кліща</option><option>Огляд родимок (відеодерматоскопія)</option><option>Лазерне видалення новоутворень</option><option>Видалення ліпом, гігром, атером</option><option>Консультація трихолога</option><option>Плазмотерапія волосся</option><option>Консультація алерголога, алерготест</option><option>Консультація венеролога</option><option>Ботулінотерапія</option><option>Контурна пластика і губи</option><option>Мезотерапія і плазмоліфтинг</option><option>Мезонитки APTOS</option><option>Блефаропластика</option><option>Лазерне видалення куперозу і пігменту</option><option>Професійна та ультразвукова чистка</option><option>Пілінги і оксітерапія</option><option>RF-ліфтинг</option><option>Ендоліфт</option><option>Ліпосакція</option><option>Ліпофілінг грудей</option><option>Інтимна пластика</option></select></label>
-<label>Коментар<textarea name="c" rows="3" placeholder="Що турбує, зручний час"></textarea></label>
-<button class="btn" type="submit">Надіслати у Viber</button>
-<div class="ok" id="ok" hidden><b>Текст заявки скопійовано.</b> Відкрийте чат і вставте його, якщо він не з'явився сам:<div class="cta" style="margin-top:10px"><a class="btn" href="viber://chat?number=%2B380507778166">Відкрити Viber</a><a class="btn ghost dark" href="tel:+380507778166">Подзвонити</a></div></div>
+<section class="bk-sec"><div class="wrap bk-wrap">
+<form class="bk" id="bk" novalidate>
+<ol class="bk-steps" aria-label="Кроки запису"><li data-s="1" class="cur"><b>1</b>Напрямок</li><li data-s="2"><b>2</b>Послуга</li><li data-s="3"><b>3</b>День і час</li><li data-s="4"><b>4</b>Контакти</li></ol>
+<div class="bk-bar"><i id="bkbar"></i></div>
+
+<fieldset class="bk-pane" data-p="1"><legend>Оберіть напрямок</legend>
+<div class="bk-cats" id="bkcats"></div>
+<button type="button" class="bk-skip" data-go="3" data-none="1">Не знаю, що обрати: потрібна консультація лікаря →</button>
+</fieldset>
+
+<fieldset class="bk-pane" data-p="2" hidden><legend>Оберіть послугу <small>можна кілька</small></legend>
+<div class="bk-list" id="bklist"></div>
+<div class="bk-nav"><button type="button" class="btn ghost dark" data-go="1">← Назад</button><button type="button" class="btn" data-go="3" id="to3">Далі</button></div>
+</fieldset>
+
+<fieldset class="bk-pane" data-p="3" hidden><legend>Коли вам зручно?</legend>
+<p class="mute">Оберіть бажаний день і час. Остаточний час ми підтвердимо у Viber або телефоном.</p>
+<div class="bk-days" id="bkdays"></div>
+<div class="bk-times" id="bktimes"></div>
+<label class="bk-any"><input type="checkbox" id="anyday"> Будь-який день, підберіть найближчий вільний час</label>
+<div class="bk-nav"><button type="button" class="btn ghost dark" data-back>← Назад</button><button type="button" class="btn" data-go="4" id="to4">Далі</button></div>
+</fieldset>
+
+<fieldset class="bk-pane" data-p="4" hidden><legend>Ваші контакти</legend>
+<div class="form">
+<label>Ім'я *<input id="bn" name="n" required autocomplete="name"></label>
+<label>Номер телефону *<input id="bt" name="t" type="tel" required autocomplete="tel" placeholder="0__ ___ __ __" inputmode="tel"></label>
+<div class="bk-how"><span>Як з вами зв'язатися?</span><label><input type="radio" name="how" value="Viber" checked> Viber</label><label><input type="radio" name="how" value="дзвінок"> Дзвінок</label><label><input type="radio" name="how" value="Telegram"> Telegram</label></div>
+<label>Коментар<textarea id="bc" name="c" rows="3" placeholder="Що турбує, побажання"></textarea></label>
+<label class="bk-any"><input type="checkbox" id="bfirst"> Я вперше в клініці</label>
+</div>
+<div class="bk-sum" id="bksum"></div>
+<div class="bk-nav"><button type="button" class="btn ghost dark" data-go="3">← Назад</button><button type="submit" class="btn">Надіслати заявку у Viber</button></div>
+<p class="note">Натиснувши кнопку, ви відкриєте чат клініки у Viber з готовим текстом заявки. Текст також копіюється, тож його можна просто вставити.</p>
+</fieldset>
+
+<div class="bk-pane bk-done" id="bkok" hidden><h2>Майже готово!</h2><p>Відкрийте чат у Viber і надішліть заявку. Якщо текст не з'явився сам, вставте його: він уже скопійований.</p><pre id="bktxt"></pre>
+<div class="cta"><a class="btn" href="viber://chat?number=%2B380507778166">Відкрити Viber</a><button type="button" class="btn ghost dark" id="bkcopy">Скопіювати ще раз</button><a class="btn ghost dark" href="tel:+380507778166">Подзвонити 050 777 81 66</a></div></div>
 </form>
-<div><h2>Або напишіть напряму</h2><p>Найшвидше у Viber. Опишіть, що вас турбує, і ми запропонуємо час.</p>
-<div class="cta"><a class="btn" href="viber://chat?number=%2B380507778166">Написати у Viber</a><a class="btn ghost dark" href="tel:+380507778166">050 777 81 66</a></div>
-<div class="card" style="margin-top:28px"><p class="mute">Адреса</p><p class="big">Ужгород, проспект Свободи (навпроти автовокзалу)</p><a class="link" href="kontakty.html">Як дістатися →</a></div></div>
+<aside class="bk-side"><div class="card"><h3>Записатися напряму</h3><p>Найшвидше у Viber або телефоном.</p><div class="cta"><a class="btn" href="viber://chat?number=%2B380507778166">Viber</a><a class="btn ghost dark" href="tel:+380507778166">050 777 81 66</a></div></div>
+<div class="card"><p class="mute">Адреса</p><p class="big">Ужгород, проспект Свободи (навпроти автовокзалу)</p><p class="mute">Прийом за попереднім записом</p><a class="link" href="kontakty.html">Як дістатися →</a></div></aside>
 </div></section>
+<script>window.BK=[{"c": "dermatolohiia", "cn": "Дерматологія", "s": [{"n": "Консультація дерматолога", "f": "2 000 грн"}, {"n": "Лікування акне і вугрів", "f": "від 2 000 грн"}, {"n": "Розацеа, демодекоз, ринофіма", "f": "від 2 000 грн"}, {"n": "Екзема, псоріаз, лишай", "f": "від 500 грн"}, {"n": "Грибкові ураження шкіри і нігтів", "f": "від 2 000 грн"}, {"n": "Фурункули, запалення, видалення кліща", "f": "від 2 000 грн"}]}, {"c": "novoutvorennia", "cn": "Родимки та новоутворення", "s": [{"n": "Огляд родимок (відеодерматоскопія)", "f": "від 1 200 грн"}, {"n": "Лазерне видалення новоутворень", "f": "ціна після консультації"}, {"n": "Видалення ліпом, гігром, атером", "f": "ціна після консультації"}]}, {"c": "trykholohiia", "cn": "Трихологія", "s": [{"n": "Консультація трихолога", "f": "ціна після консультації"}, {"n": "Плазмотерапія волосся", "f": "від 7 000 грн"}]}, {"c": "alerholohiia-venerolohiia", "cn": "Алергологія і венерологія", "s": [{"n": "Консультація алерголога, алерготест", "f": "ціна після консультації"}, {"n": "Консультація венеролога", "f": "ціна після консультації"}]}, {"c": "kosmetolohiia", "cn": "Ін'єкційна косметологія", "s": [{"n": "Ботулінотерапія", "f": "від 1 000 грн"}, {"n": "Контурна пластика і губи", "f": "від 9 500 грн"}, {"n": "Мезотерапія і плазмоліфтинг", "f": "від 6 800 грн"}, {"n": "Мезонитки APTOS", "f": "ціна після консультації"}, {"n": "Блефаропластика", "f": "ціна після консультації"}]}, {"c": "aparatna", "cn": "Апаратна косметологія і догляд", "s": [{"n": "Лазерне видалення куперозу і пігменту", "f": "від 3 000 грн"}, {"n": "Професійна та ультразвукова чистка", "f": "від 1 800 грн"}, {"n": "Пілінги і оксітерапія", "f": "від 1 850 грн"}, {"n": "RF-ліфтинг", "f": "ціна після консультації"}]}, {"c": "plastyka", "cn": "Пластика тіла та інтимна пластика", "s": [{"n": "Ендоліфт", "f": "від 30 000 грн"}, {"n": "Ліпосакція", "f": "ціна після консультації"}, {"n": "Ліпофілінг грудей", "f": "ціна після консультації"}, {"n": "Інтимна пластика", "f": "ціна після консультації"}]}];</script>
 </main>
 <section class="ask"><div class="wrap">
 <div><h2>Залишились запитання?</h2><p>Напишіть у Viber або зателефонуйте. Підкажемо, з чого почати, і підберемо зручний час.</p></div>
