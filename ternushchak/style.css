@@ -380,3 +380,6 @@ background:radial-gradient(120% 80% at 80% 10%,rgba(207,170,108,.45),transparent
 .bk-side{display:grid;gap:18px;position:sticky;top:96px}
 @media(max-width:900px){.bk-wrap{grid-template-columns:1fr}.bk-side{position:static}}
 @media(max-width:600px){.bk{padding:20px;border-radius:22px}.bk-steps{font-size:0;gap:4px}.bk-steps b{font-size:14px}.bk-days{grid-template-columns:repeat(4,minmax(0,1fr))}.bk-times{grid-template-columns:1fr}.bk-opt{grid-template-columns:auto 1fr}.bk-opt small{grid-column:2}.bk legend{font-size:27px}}
+nav>a,.dd>summary{white-space:nowrap}
+@media(max-width:1180px){header .wrap{gap:10px 18px}nav{gap:4px 16px;font-size:14px}.logo small{display:none}.logo .lt{font-size:17px}}
+@media(max-width:960px) and (min-width:721px){header .btn.sm{display:none}}
