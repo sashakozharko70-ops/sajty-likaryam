@@ -311,7 +311,7 @@ footer .logo{margin-bottom:12px}
 .about .two{align-items:center}
 .about .photo img{aspect-ratio:5/4}
 .doc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.reels{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.reels{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 .reel{position:relative;aspect-ratio:9/14;border:0;border-radius:24px;overflow:hidden;cursor:pointer;color:#fff;text-align:left;font:inherit;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;
 background:radial-gradient(120% 80% at 80% 10%,rgba(207,170,108,.45),transparent 60%),linear-gradient(160deg,#2a2c30,#121315)}
 .reel .rl-k{position:absolute;top:18px;left:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mintl)}
@@ -383,7 +383,6 @@ background:radial-gradient(120% 80% at 80% 10%,rgba(207,170,108,.45),transparent
 nav>a,.dd>summary{white-space:nowrap}
 @media(max-width:1180px){header .wrap{gap:10px 18px}nav{gap:4px 16px;font-size:14px}.logo small{display:none}.logo .lt{font-size:17px}}
 @media(max-width:960px) and (min-width:721px){header .btn.sm{display:none}}
-
 /* ієрархія тексту на сторінках послуг */
 .svc-info{padding:44px}
 .svc-lead{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(25px,2.7vw,34px);line-height:1.22;font-weight:600;color:#fff;max-width:40ch;margin-bottom:16px}
@@ -411,8 +410,6 @@ nav>a,.dd>summary{white-space:nowrap}
 @media(max-width:600px){.svc-info{padding:26px 20px}.facts{grid-template-columns:1fr 1fr}.svc-lead{font-size:25px}}
 .reel.has-p{background-size:cover;background-position:center}
 .reel.has-p .rl-k{background:rgba(18,19,21,.55);padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
-.reels{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-
 /* меню послуг: чіткі заголовки */
 .mega .mh{font-family:"Manrope",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);padding:0 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .mega a:not(.mh):not(.all){color:var(--ink);font-weight:500}
@@ -424,3 +421,18 @@ nav>a,.dd>summary{white-space:nowrap}
 .why li{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--btn);padding-left:16px}
 .why b{font-size:17px;font-weight:700}.why span{color:#c9c1b3;font-weight:300;font-size:15px}
 @media(min-width:901px){.dd .mega{position:fixed;top:78px;left:50%;right:auto;transform:translateX(-50%);width:min(1060px,94vw);max-height:calc(100vh - 100px);overflow:auto}}
+/* заглушка фото нової клініки */
+.side{display:grid;gap:18px;align-content:start}
+.photo.ph{margin:0;aspect-ratio:16/10;border-radius:26px;border:2px dashed var(--line);background:linear-gradient(135deg,rgba(207,170,108,.10),rgba(207,170,108,.03));display:grid;place-items:center;text-align:center}
+.photo.ph span{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;color:var(--acc)}
+.photo.ph small{color:var(--mute);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+/* відгуки */
+.revs{padding:72px 0}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin:22px 0 26px}
+.rv-card{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.rv-stars{color:var(--btn);letter-spacing:2px;font-size:15px}
+.rv-topic{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);background:rgba(207,170,108,.12);border-radius:99px;padding:4px 10px}
+.rv-card blockquote{margin:0;font-size:15.5px;line-height:1.6;font-weight:400;color:var(--ink);flex:1}
+.rv-card figcaption{color:var(--mute);font-size:14px}.rv-card figcaption b{color:var(--ink)}
+.band .rv-grid{grid-template-columns:1fr}
+.about .two{align-items:start}
