@@ -1,5 +1,5 @@
 /* Ternushchak Clinic — спільний скрипт */
-const SHEET_CSV = ""; // посилання на опубліковану Google-таблицю (CSV); порожньо = ціни з сайту
+const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYrmnV18mLo0aex1Rybqr6LXmwWMU8NF7-W2u1xv7T4nGXAUWHQJv9aQ3TEWCI0ccbSerCGlgQLKYI/pub?output=csv"; // посилання на опубліковану Google-таблицю (CSV); порожньо = ціни з сайту
 const VIBER_NUM = "+380507778166";
 
 (() => {

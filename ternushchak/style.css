@@ -383,3 +383,32 @@ background:radial-gradient(120% 80% at 80% 10%,rgba(207,170,108,.45),transparent
 nav>a,.dd>summary{white-space:nowrap}
 @media(max-width:1180px){header .wrap{gap:10px 18px}nav{gap:4px 16px;font-size:14px}.logo small{display:none}.logo .lt{font-size:17px}}
 @media(max-width:960px) and (min-width:721px){header .btn.sm{display:none}}
+
+/* ієрархія тексту на сторінках послуг */
+.svc-info{padding:44px}
+.svc-lead{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(25px,2.7vw,34px);line-height:1.22;font-weight:600;color:#fff;max-width:40ch;margin-bottom:16px}
+.svc-txt{font-size:17px;font-weight:300;line-height:1.7;color:#c9c1b3;max-width:62ch;margin-bottom:24px}
+.cost{font-size:15px;color:#b3ab9d;margin-bottom:22px}.cost b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;font-weight:600;line-height:1.1;margin-top:2px}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:18px 24px}
+.facts div{display:flex;flex-direction:column;gap:2px;border-left:2px solid rgba(207,170,108,.45);padding-left:14px}
+.facts dt{font-size:13px;font-weight:400;color:#9d968a}.facts dd{font-size:16px;font-weight:700;color:#efe7d8}
+.steps b{font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;font-weight:600;line-height:1.15}
+.steps span{font-size:15px;font-weight:300;line-height:1.6}
+.steps.light span{color:var(--mute)}
+.card h3{font-size:27px;margin-bottom:12px}
+.card p,.dots li{font-weight:300;line-height:1.7}
+.card.who .svc-lead{color:var(--ink);font-size:23px;max-width:none;margin-bottom:10px}
+.card.who .svc-txt{color:var(--mute);font-size:16px;margin:0}
+.dots li{margin:10px 0}
+.faq summary{font-family:"Cormorant Garamond",Georgia,serif;font-size:23px;font-weight:600;padding:20px 40px 20px 0}
+.faq p{font-weight:300;font-size:16px;line-height:1.7;margin-top:-4px;padding-bottom:10px}
+.prow span{font-weight:500}.prow b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600}
+#tsiny .mute{font-weight:300}
+.lead{font-weight:500}.lead b{font-weight:700}
+.two>div>p:not(.lead){font-weight:300;line-height:1.75}
+.cta-band h2{font-size:clamp(24px,3vw,34px)}.cta-band p{font-weight:300}
+.bk-h{padding:12px 18px 0;margin:0}
+@media(max-width:600px){.svc-info{padding:26px 20px}.facts{grid-template-columns:1fr 1fr}.svc-lead{font-size:25px}}
+.reel.has-p{background-size:cover;background-position:center}
+.reel.has-p .rl-k{background:rgba(18,19,21,.55);padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
+.reels{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
