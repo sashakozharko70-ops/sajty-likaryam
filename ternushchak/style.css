@@ -412,3 +412,15 @@ nav>a,.dd>summary{white-space:nowrap}
 .reel.has-p{background-size:cover;background-position:center}
 .reel.has-p .rl-k{background:rgba(18,19,21,.55);padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px)}
 .reels{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+
+/* меню послуг: чіткі заголовки */
+.mega .mh{font-family:"Manrope",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);padding:0 0 8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.mega a:not(.mh):not(.all){color:var(--ink);font-weight:500}
+.mega a:not(.mh):not(.all):hover{color:var(--acc)}
+/* блок «Чому обирають нас» замість фото кабінету */
+.why{background:var(--deeper);color:#fff;border-radius:26px;padding:34px}
+.why h3{color:var(--mintl);margin-bottom:18px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.why li{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--btn);padding-left:16px}
+.why b{font-size:17px;font-weight:700}.why span{color:#c9c1b3;font-weight:300;font-size:15px}
+@media(min-width:901px){.dd .mega{position:fixed;top:78px;left:50%;right:auto;transform:translateX(-50%);width:min(1060px,94vw);max-height:calc(100vh - 100px);overflow:auto}}
