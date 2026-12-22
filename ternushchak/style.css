@@ -436,3 +436,28 @@ nav>a,.dd>summary{white-space:nowrap}
 .rv-card figcaption{color:var(--mute);font-size:14px}.rv-card figcaption b{color:var(--ink)}
 .band .rv-grid{grid-template-columns:1fr}
 .about .two{align-items:start}
+/* відео до/після: великі картки, підпис під відео */
+.reels{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 28px;margin:30px 0 56px}
+.rl{margin:0;width:min(300px,100%);display:flex;flex-direction:column;gap:12px}
+.rl .reel,.rl .reel.has-p{aspect-ratio:9/16;width:100%;padding:0;border-radius:22px;background-size:cover;background-position:center;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.rl .reel::after{content:"";position:absolute;inset:0;background:rgba(18,19,21,.18);transition:background .2s}
+.rl .reel:hover::after{background:rgba(18,19,21,.05)}
+.rl .reel .rl-play{top:50%;z-index:1}
+.rl figcaption b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.2;color:var(--ink)}
+.rl figcaption small{color:var(--mute);font-size:13.5px}
+/* фото до/після поруч з описом */
+.ba{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:48px;align-items:center;margin:20px 0 34px}
+.ba .photo{margin:0;border-radius:24px;overflow:hidden}.ba .photo img{width:100%;height:auto;display:block}
+.ba h2{margin:12px 0 14px}
+@media(max-width:860px){.ba{grid-template-columns:1fr;gap:24px}}
+@media(max-width:720px){.reels{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 4px 14px;margin:20px -4px 40px}.rl{flex:0 0 72%;scroll-snap-align:start}.rl figcaption b{font-size:20px}}
+/* кнопка запису завжди на екрані */
+.fab{display:inline-flex;align-items:center;gap:8px;right:22px;bottom:22px;font-size:16px;padding:15px 26px;animation:fabin .4s ease both}
+.fab::before{content:"✎";font-size:15px}
+@keyframes fabin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* шапка з 6 пунктами */
+@media(min-width:901px) and (max-width:1180px){header nav{gap:16px}header nav a,header nav summary{font-size:14.5px}}
+.rl .reel,.rl .reel.has-p{aspect-ratio:5/7}
+.rl .reel .rl-play{top:57%;width:86px;height:86px;font-size:28px}
+@media(max-width:900px){header nav{gap:22px;font-size:15px;padding:6px 0 8px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+header nav>*{flex:0 0 auto}
