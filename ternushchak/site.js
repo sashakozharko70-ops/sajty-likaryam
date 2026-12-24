@@ -69,8 +69,9 @@ if (bk && window.BK) {
   $('bkdays').innerHTML = days.map((d, i) => `<button type="button" class="bk-day" data-i="${i}"><small>${i === 0 && d.getDate() === t0.getDate() ? 'сьогодні' : wd[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small></button>`).join('');
   const TIMES = ['Зранку, 8:00–11:00', 'Вдень, 11:00–14:00', 'Після обіду, 14:00–17:00', 'Будь-який час'];
   $('bktimes').innerHTML = TIMES.map(t => `<button type="button" class="bk-time" data-t="${t}">${t}</button>`).join('');
+  const satFix = sat => { const bs = [...$('bktimes').querySelectorAll('.bk-time')]; bs[0].textContent = sat ? 'Субота, 9:00–13:00' : TIMES[0]; bs[0].dataset.t = bs[0].textContent; [1, 2].forEach(i => { bs[i].hidden = sat; if (sat && bs[i].classList.contains('on')) { bs[i].classList.remove('on'); st.time = null } }); if (sat && st.time === TIMES[0]) st.time = bs[0].dataset.t; if (!sat && st.time === 'Субота, 9:00–13:00') st.time = TIMES[0] };
   const chk3 = () => { $('to4').disabled = !($('anyday').checked || (st.day !== null && st.time)) };
-  $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
+  $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; satFix(days[st.day].getDay() === 6); $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
   $('bktimes').querySelectorAll('.bk-time').forEach(b => b.onclick = () => { st.time = b.dataset.t; $('anyday').checked = false; $('bktimes').querySelectorAll('.bk-time').forEach(x => x.classList.toggle('on', x === b)); chk3() });
   $('anyday').onchange = () => { if ($('anyday').checked) { st.day = null; st.time = null; bk.querySelectorAll('.bk-day,.bk-time').forEach(x => x.classList.remove('on')) } chk3() };
   chk3();
