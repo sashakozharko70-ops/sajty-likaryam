@@ -30,7 +30,7 @@ if (c && !rm) {
 /* відео До/Після з Facebook: вантажимо тільки після натискання */
 document.querySelectorAll('.reel').forEach(b => b.addEventListener('click', () => {
   const f = document.createElement('iframe');
-  f.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/reel/' + b.dataset.id + '/') + '&show_text=false&autoplay=true&width=360';
+  f.src = b.dataset.src;
   f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
   const w = document.createElement('div'); w.className = 'reel on playing'; w.appendChild(f); b.replaceWith(w);
 }));
@@ -67,7 +67,7 @@ if (bk && window.BK) {
   const days = []; const t0 = new Date(); for (let i = 0; days.length < 12; i++) { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i); if (d.getDay() === 0) continue; days.push(d) }
   const dl = d => `${wd[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]}`;
   $('bkdays').innerHTML = days.map((d, i) => `<button type="button" class="bk-day" data-i="${i}"><small>${i === 0 && d.getDate() === t0.getDate() ? 'сьогодні' : wd[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small></button>`).join('');
-  const TIMES = ['Зранку, 9:00–12:00', 'Вдень, 12:00–15:00', 'Ввечері, 15:00–19:00', 'Будь-який час'];
+  const TIMES = ['Зранку, 8:00–11:00', 'Вдень, 11:00–14:00', 'Після обіду, 14:00–17:00', 'Будь-який час'];
   $('bktimes').innerHTML = TIMES.map(t => `<button type="button" class="bk-time" data-t="${t}">${t}</button>`).join('');
   const chk3 = () => { $('to4').disabled = !($('anyday').checked || (st.day !== null && st.time)) };
   $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
