@@ -34,6 +34,10 @@ document.querySelectorAll('.reel').forEach(b => b.addEventListener('click', () =
   f.src = b.dataset.src;
   f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'; f.allowFullscreen = true;
   const w = document.createElement('div'); w.className = 'reel on playing'; w.appendChild(f); b.replaceWith(w);
+  const fig = w.closest('.rl'); if (!fig) return; fig.classList.add('on-air');
+  const fb = new URL(f.src).searchParams.get('href'), a = document.createElement('a');
+  a.className = 'rl-ext'; a.href = fb || f.src.replace('embed/', ''); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Не грає? Відкрити в ' + (fb ? 'Facebook' : 'Instagram');
+  fig.querySelector('figcaption').append(a); if (innerWidth <= 720) fig.scrollIntoView({block: 'nearest', inline: 'start'});
 }));
 
 /* прайс: вкладки і пошук */
