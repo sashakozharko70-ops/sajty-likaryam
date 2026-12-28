@@ -459,7 +459,7 @@ nav>a,.dd>summary{white-space:nowrap}
 @media(min-width:901px) and (max-width:1180px){header nav{gap:16px}header nav a,header nav summary{font-size:14.5px}}
 .rl .reel,.rl .reel.has-p{aspect-ratio:5/7}
 .rl .reel .rl-play{top:57%;width:86px;height:86px;font-size:28px}
-@media(max-width:900px){header nav{gap:22px;font-size:15px;padding:6px 0 8px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+@media(max-width:900px){header nav{gap:22px;font-size:15px;padding:6px 0 8px}}
 header nav>*{flex:0 0 auto}
 /* справжній логотип TM (золотом через маску) */
 .logo .mono.lg{display:block;width:58px;height:42px;padding:0;border-right:0;background:var(--mintl);-webkit-mask:url(img/logo-tm.webp) center/contain no-repeat;mask:url(img/logo-tm.webp) center/contain no-repeat;margin-right:12px;position:relative}
@@ -468,3 +468,11 @@ footer .logo .mono.lg{background:var(--mintl)}
 @media(max-width:720px){.logo .mono.lg{width:46px;height:33px;margin-right:9px}}
 .cta.center{justify-content:center;margin-top:-26px}
 .hours{margin:6px 0 10px;display:grid;gap:6px}.hours div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}.hours dt{color:var(--mute)}.hours dd{margin:0;font-weight:700}
+/* меню на телефоні й планшеті: список послуг не обрізається смужкою меню */
+@media(max-width:900px){
+header::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:50px;background:linear-gradient(90deg,transparent,var(--deeper));pointer-events:none}
+.dd{position:static}
+.dd .mega{position:fixed;left:12px;right:12px;top:var(--hh,122px);width:auto;transform:none;max-height:calc(100vh - var(--hh,122px) - 16px);max-height:calc(100dvh - var(--hh,122px) - 16px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mega a:not(.mh):not(.all){padding:8px 0;font-size:16px}
+}
+.bk label:has(#bfirst){display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left}#bfirst{flex:0 0 22px;width:22px;height:22px;margin:0}

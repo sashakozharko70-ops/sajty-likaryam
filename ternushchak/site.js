@@ -6,7 +6,8 @@ const VIBER_NUM = "+380507778166";
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const h = document.querySelector('header');
 addEventListener('scroll', () => h.classList.toggle('sc', scrollY > 20), {passive: true});
-document.addEventListener('click', e => { document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false }) });
+document.querySelectorAll('details.dd').forEach(d => d.addEventListener('toggle', () => { if (d.open) h.style.setProperty('--hh', Math.round(h.getBoundingClientRect().bottom + 6) + 'px') }));
+document.addEventListener('pointerdown', e => { document.querySelectorAll('details.dd[open]').forEach(d => { if (!d.contains(e.target)) d.open = false }) });
 
 if (!rm) {
   const els = document.querySelectorAll('main h2,.svc,.catcard,.card,.steps li,.stats div,.lead,.prow,.faq details,.hero-txt>*,.hero-side>*,.svc-info>*,.photo,.reel');
