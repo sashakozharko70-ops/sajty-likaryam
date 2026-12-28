@@ -7,10 +7,10 @@
 <link rel="canonical" href="https://sajty-likaryam.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Сайти для лікарів під ключ за 3 дні">
-<meta property="og:description" content="Односторінкові сайти для приватних лікарів і невеликих клінік. Готово за 3 робочі дні, без абонплати.">
+<meta property="og:description" content="Сайти для приватних лікарів і невеликих клінік. Від 150 $, без абонплати.">
 <meta property="og:url" content="https://sajty-likaryam.vercel.app/">
 <meta property="og:site_name" content="Сайти для лікарів">
-<meta name="description" content="Односторінкові сайти для приватних лікарів і невеликих клінік. Готово за 3 робочі дні, без абонплати.">
+<meta name="description" content="Сайти для приватних лікарів і невеликих клінік. Від 150 $, без абонплати.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400..700&family=Commissioner:wght@400..700&display=swap">
@@ -69,6 +69,8 @@ section{padding:64px 0}
 .work p{color:var(--muted);font-size:16px;line-height:25px}
 .work .go{color:var(--brand);font-weight:600;margin-top:4px}
 .badge{align-self:flex-start;background:var(--brand);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.badge.demo{background:var(--tint);color:var(--brand-strong)}
+.work .pic.dark{background:#e9dfcb}
 .note{font-size:14px;line-height:21px;color:var(--muted);margin-top:16px}
 
 .inc{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -121,6 +123,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
   .work.real{grid-column:1/-1;flex-direction:row}
   .work.real .pic{flex:0 0 55%}
   .work.real .txt{justify-content:center;padding:28px 32px}
+  .work.real:nth-child(even){flex-direction:row-reverse}
   .inc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .contact .wrap{grid-template-columns:1.2fr 1fr;align-items:center}
@@ -142,10 +145,11 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
     <div class="hero-text">
       <span class="label">Для приватних лікарів і невеликих клінік</span>
       <h1>Покажу перший екран вашого сайту ще до оплати</h1>
-      <p class="lead">Надішліть свій Instagram або Google-профіль — за 24 години побачите, як виглядатиме саме ваш сайт. Одна сторінка: хто ви, з чим до вас іти, ціни й запис у Viber. Готово за 3 робочі дні, без абонплати.</p>
+      <p class="lead">Надішліть свій Instagram або Google-профіль — за 24 години побачите, як виглядатиме саме ваш сайт. Хто ви, з чим до вас іти, ціни й запис у Viber. Односторінковий сайт готовий за 3 робочі дні, без абонплати.</p>
       <div class="offer">
-        <div class="chip main"><b>149 $</b><span>для перших трьох клієнтів, далі 200 $</span></div>
-        <div class="chip"><b>3 дні</b><span>від матеріалів до готового сайту</span></div>
+        <div class="chip main"><b>150 $</b><span>односторінковий сайт</span></div>
+        <div class="chip main"><b>250 $</b><span>багатосторінковий сайт</span></div>
+        <div class="chip"><b>3 дні</b><span>на односторінковий сайт</span></div>
         <div class="chip"><b>0 грн/міс</b><span>хостинг безкоштовний</span></div>
       </div>
       <div class="cta">
@@ -154,25 +158,29 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
         <a class="btn btn-ghost" href="#works">Подивитися приклади</a>
       </div>
     </div>
-    <div class="phones" aria-label="Приклади сайтів"><span class="glow" aria-hidden="true"></span><a class="phone " href="stomatolog.html" aria-label="Відкрити демо"><div class="screen live"><iframe src="stomatolog.html" title="Демо стоматолога" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a><a class="phone " href="uzd.html" aria-label="Відкрити демо"><div class="screen live"><iframe src="uzd.html" title="Демо УЗД" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a></div>
+    <div class="phones" aria-label="Сайти клієнтів"><span class="glow" aria-hidden="true"></span><a class="phone" href="https://gadevych.vercel.app/" aria-label="Відкрити сайт: Наталія Гадевич"><div class="screen live"><iframe src="gadevych/" title="Сайт: Наталія Гадевич" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a><a class="phone" href="https://ternushchak.vercel.app/" aria-label="Відкрити сайт: Ternushchak Clinic"><div class="screen live"><iframe src="ternushchak/" title="Сайт: Ternushchak Clinic" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></a></div>
   </div>
 </section>
 
 <section id="works" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Приклади</span><h2>Роботи і демо-сайти: відкрийте з телефона</h2></div>
+    <div class="sec-head"><span class="label">Роботи</span><h2>Сайти клієнтів і демо: відкрийте з телефона</h2></div>
     <div class="works">
       <a class="work real" href="https://gadevych.vercel.app/">
         <div class="pic"><div class="mini"><div class="screen live"><iframe src="gadevych/" title="Попередній перегляд: сайт сімейного лікаря Наталії Гадевич" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
         <div class="txt"><span class="badge">Реальний клієнт</span><h3>Наталія Гадевич — кардіолог і сімейний лікар, Золочів</h3><p>Готовий сайт клієнта, грудень 2026: фото лікаря, послуги й ціни, кардіологія та УЗД, запис дзвінком або у Viber. Сайт уже знаходиться в Google.</p><p class="mute">Лікар Гадевич Наталія Зіновіївна, Кабінет сімейного лікаря, Золочів</p><span class="go">gadevych.vercel.app →</span></div>
       </a>
+      <a class="work real" href="https://ternushchak.vercel.app/">
+        <div class="pic dark"><div class="mini"><div class="screen live"><iframe src="ternushchak/" title="Попередній перегляд: сайт Ternushchak Clinic" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
+        <div class="txt"><span class="badge">Реальний клієнт</span><h3>Ternushchak Clinic — дерматологія та естетична медицина, Ужгород</h3><p>Багатосторінковий сайт клініки, грудень 2026: окрема сторінка для кожної послуги, відео до і після, відгуки з Google, карта й онлайн-запис у 4 кроки. Ціни клініка може змінювати сама в Google-таблиці.</p><p>Лікар Михайло Тернущак, дерматовенеролог</p><span class="go">ternushchak.vercel.app →</span></div>
+      </a>
       <a class="work" href="stomatolog.html">
         <div class="pic"><div class="mini"><div class="screen live"><iframe src="stomatolog.html" title="Попередній перегляд: сайт стоматолога" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
-        <div class="txt"><h3>Стоматолог-терапевт</h3><p>Ім'я й фото лікаря, з чим звертаються, ціни з тим, що входить, запис у Viber, Telegram або дзвінком.</p><span class="go">Відкрити демо →</span></div>
+        <div class="txt"><span class="badge demo">Демо</span><h3>Стоматолог-терапевт</h3><p>Ім'я й фото лікаря, з чим звертаються, ціни з тим, що входить, запис у Viber, Telegram або дзвінком.</p><span class="go">Відкрити демо →</span></div>
       </a>
       <a class="work" href="uzd.html">
         <div class="pic"><div class="mini"><div class="screen live"><iframe src="uzd.html" title="Попередній перегляд: сайт центру УЗД" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div></div></div>
-        <div class="txt"><h3>Центр УЗД</h3><p>Перелік обстежень, прайс, хто проводить обстеження, підготовка й запис на конкретну годину.</p><span class="go">Відкрити демо →</span></div>
+        <div class="txt"><span class="badge demo">Демо</span><h3>Центр УЗД</h3><p>Перелік обстежень, прайс, хто проводить обстеження, підготовка й запис на конкретну годину.</p><span class="go">Відкрити демо →</span></div>
       </a>
     </div>
     <p class="note">Стоматолог і центр УЗД — демо-шаблони: фото з вільного фотостоку Pexels, дані в [дужках]. На вашому сайті будуть ваші фото, ціни, відгуки й контакти.</p>
@@ -181,7 +189,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Що входить</span><h2>За 149 $ ви отримуєте готовий сайт під ключ</h2></div>
+    <div class="sec-head"><span class="label">Що входить</span><h2>За 150 $ ви отримуєте готовий сайт під ключ</h2><p>Багатосторінковий сайт, 250 $: те саме, плюс окрема сторінка для кожної послуги.</p></div>
     <ul class="inc">
       <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b5d54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Дизайн під вашу спеціальність</b><span>Спокійний, акуратний, без шаблонних «ваше здоров'я в надійних руках».</span></div></li>
       <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b5d54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Тексти пишу я</b><span>З ваших даних: досвід, послуги, ціни. Ви тільки перевіряєте.</span></div></li>
@@ -195,7 +203,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
 <section style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head"><span class="label">Як працюємо</span><h2>Від повідомлення до запуску — 3 робочі дні</h2></div>
+    <div class="sec-head"><span class="label">Як працюємо</span><h2>Від матеріалів до запуску — 3 робочі дні</h2><p>Це для односторінкового сайту. Для багатосторінкового термін узгоджуємо окремо.</p></div>
     <ol class="steps">
       <li><span class="when">День 0</span><h3>Матеріали</h3><p>Надсилаєте фото, послуги, ціни й контакти. Якщо зручніше, зберу все з вашого Instagram і Google.</p></li>
       <li><span class="when">Дні 1–2</span><h3>Сайт</h3><p>Роблю дизайн і тексти, надсилаю посилання на готовий сайт.</p></li>
@@ -226,7 +234,7 @@ footer{padding:28px 0;font-size:14px;color:var(--muted)}
 
 <script>{const fit=()=>document.querySelectorAll('.live').forEach(el=>{const f=el.querySelector('iframe');const s=el.clientWidth/390;if(!s)return;f.style.transform='scale('+s+')';f.style.height=(el.clientHeight/s)+'px'});
 const ro=new ResizeObserver(fit);ro.observe(document.body);
-document.querySelectorAll('.live iframe').forEach(f=>f.addEventListener('load',()=>{try{const d=f.contentDocument;const a=d.querySelector('body>a[href="index.html"]');if(a)a.remove();const b=d.querySelector('.bar');if(b)b.style.display='none';}catch(e){}}));
+document.querySelectorAll('.live iframe').forEach(f=>f.addEventListener('load',()=>{try{const d=f.contentDocument;const a=d.querySelector('body>a[href="index.html"]');if(a)a.remove();const b=d.querySelector('.bar');if(b)b.style.display='none';const st=d.createElement('style');st.textContent='*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.rot span:first-child{opacity:1!important}';d.head.appendChild(st);}catch(e){}}));
 fit();}</script>
 </body>
 </html>
