@@ -491,3 +491,5 @@ header::after{content:"";position:absolute;right:0;bottom:0;width:44px;height:50
 .callbar a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none}
 .cb1{background:var(--btn);color:var(--btnink)}.cb2{color:#fff;border:2px solid rgba(255,255,255,.45)}
 footer{padding-bottom:130px}}
+.btn[href^="tel:"],footer a[href^="tel:"],.big a{white-space:nowrap}
+@media(max-width:420px){.btn[href^="tel:"]{padding-left:18px;padding-right:18px}}
