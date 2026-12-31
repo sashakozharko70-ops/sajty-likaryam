@@ -1,6 +1,6 @@
 /* Ternushchak Clinic — спільний скрипт */
-const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYrmnV18mLo0aex1Rybqr6LXmwWMU8NF7-W2u1xv7T4nGXAUWHQJv9aQ3TEWCI0ccbSerCGlgQLKYI/pub?output=csv"; // посилання на опубліковану Google-таблицю (CSV); порожньо = ціни з сайту
-const VIBER_NUM = "+380507778166";
+// номер береться з кнопки Viber на сторінці, щоб змінювався разом із контактами в адмінці
+const VIBER_NUM = decodeURIComponent((document.querySelector('a[href^="viber://chat"]')?.getAttribute('href') || '').split('number=')[1] || '') || '+380507778166';
 
 (() => {
 const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,15 +68,20 @@ if (bk && window.BK) {
   const list = () => { const c = D[st.cat]; $('bklist').innerHTML = `<p class="bk-h">${c.cn}</p>` + c.s.map(x => `<label class="bk-opt"><input type="checkbox" value="${x.n.replace(/"/g, '&quot;')}"${st.svc.has(x.n) ? ' checked' : ''}><span>${x.n}</span><small>${x.f}</small></label>`).join('') + `<label class="bk-opt"><input type="checkbox" value="Консультація лікаря"${st.svc.has('Консультація лікаря') ? ' checked' : ''}><span>Ще не знаю, потрібна консультація</span><small>лікар підкаже</small></label>`;
     $('bklist').querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? st.svc.add(i.value) : st.svc.delete(i.value); $('to3').disabled = !st.svc.size }); $('to3').disabled = !st.svc.size };
   $('bkcats').querySelectorAll('.bk-cat').forEach(b => b.onclick = () => { if (st.cat !== +b.dataset.i) st.svc.clear(); st.cat = +b.dataset.i; $('bkcats').querySelectorAll('.bk-cat').forEach(x => x.classList.toggle('on', x === b)); list(); go(2) });
+  /* графік: window.BT = {wk:['08:00','17:00'], sat:[...]|null, sun:[...]|null}, змінюється в адмінці */
+  const BT = window.BT || {wk: ['08:00', '17:00'], sat: ['09:00', '13:00'], sun: null}, HRS = [BT.sun, BT.wk, BT.wk, BT.wk, BT.wk, BT.wk, BT.sat], hh = t => t.replace(/^0/, '');
   const wd = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], mn = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
-  const days = []; const t0 = new Date(); for (let i = 0; days.length < 12; i++) { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i); if (d.getDay() === 0) continue; days.push(d) }
+  const days = []; const t0 = new Date(); for (let i = 0; days.length < 12; i++) { const d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i); if (!HRS[d.getDay()]) continue; days.push(d) }
   const dl = d => `${wd[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]}`;
   $('bkdays').innerHTML = days.map((d, i) => `<button type="button" class="bk-day" data-i="${i}"><small>${i === 0 && d.getDate() === t0.getDate() ? 'сьогодні' : wd[d.getDay()]}</small><b>${d.getDate()}</b><small>${mn[d.getMonth()]}</small></button>`).join('');
-  const TIMES = ['Зранку, 8:00–11:00', 'Вдень, 11:00–14:00', 'Після обіду, 14:00–17:00', 'Будь-який час'];
+  const TIMES = [`Зранку, ${hh(BT.wk[0])}–11:00`, 'Вдень, 11:00–14:00', `Після обіду, 14:00–${hh(BT.wk[1])}`, 'Будь-який час'];
+  const noTime = [BT.wk[0] >= '11:00', false, BT.wk[1] <= '14:00', false];
   $('bktimes').innerHTML = TIMES.map(t => `<button type="button" class="bk-time" data-t="${t}">${t}</button>`).join('');
-  const satFix = sat => { const bs = [...$('bktimes').querySelectorAll('.bk-time')]; bs[0].textContent = sat ? 'Субота, 9:00–13:00' : TIMES[0]; bs[0].dataset.t = bs[0].textContent; [1, 2].forEach(i => { bs[i].hidden = sat; if (sat && bs[i].classList.contains('on')) { bs[i].classList.remove('on'); st.time = null } }); if (sat && st.time === TIMES[0]) st.time = bs[0].dataset.t; if (!sat && st.time === 'Субота, 9:00–13:00') st.time = TIMES[0] };
+  const setDay = dow => { const bs = [...$('bktimes').querySelectorAll('.bk-time')], we = dow === 0 || dow === 6, first = we ? `${dow ? 'Субота' : 'Неділя'}, ${hh(HRS[dow][0])}–${hh(HRS[dow][1])}` : TIMES[0], was = bs[0].dataset.t;
+    bs[0].textContent = bs[0].dataset.t = first; bs.forEach((b, i) => { b.hidden = we ? i === 1 || i === 2 : noTime[i]; if (b.hidden && b.classList.contains('on')) { b.classList.remove('on'); st.time = null } }); if (st.time === was && !bs[0].hidden) st.time = first };
+  setDay(1);
   const chk3 = () => { $('to4').disabled = !($('anyday').checked || (st.day !== null && st.time)) };
-  $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; satFix(days[st.day].getDay() === 6); $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
+  $('bkdays').querySelectorAll('.bk-day').forEach(b => b.onclick = () => { st.day = +b.dataset.i; setDay(days[st.day].getDay()); $('anyday').checked = false; $('bkdays').querySelectorAll('.bk-day').forEach(x => x.classList.toggle('on', x === b)); chk3() });
   $('bktimes').querySelectorAll('.bk-time').forEach(b => b.onclick = () => { st.time = b.dataset.t; $('anyday').checked = false; $('bktimes').querySelectorAll('.bk-time').forEach(x => x.classList.toggle('on', x === b)); chk3() });
   $('anyday').onchange = () => { if ($('anyday').checked) { st.day = null; st.time = null; bk.querySelectorAll('.bk-day,.bk-time').forEach(x => x.classList.remove('on')) } chk3() };
   chk3();
@@ -102,29 +107,14 @@ if (bk && window.BK) {
     location.href = 'viber://chat?number=' + encodeURIComponent(VIBER_NUM) + '&draft=' + encodeURIComponent(txt);
   });
 }
-
-/* ціни з Google-таблиці */
-function parseCSV(t) { const R = []; let row = [], v = '', q = false; for (let i = 0; i < t.length; i++) { const ch = t[i];
-  if (q) { if (ch === '"') { if (t[i + 1] === '"') { v += '"'; i++ } else q = false } else v += ch }
-  else if (ch === '"') q = true; else if (ch === ',') { row.push(v); v = '' } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(v); R.push(row); row = []; v = '' } else v += ch }
-  if (v || row.length) { row.push(v); R.push(row) } return R }
-const esc = s => s.replace(/[&<>"]/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[m]));
-const num = p => { const m = /([\d\s ]+)\s*грн/.exec(p); return m ? +m[1].replace(/\D/g, '') : null };
-const fromP = arr => { const n = arr.map(r => num(r.p)).filter(Boolean); return n.length ? 'від ' + Math.min(...n).toLocaleString('uk-UA').replace(/,/g, ' ') + ' грн' : 'ціна після консультації' };
-if (SHEET_CSV && SHEET_CSV.startsWith('https://')) {
-  fetch(SHEET_CSV, {cache: 'no-store'}).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
-    const rows = parseCSV(t).slice(1).filter(r => r[1] && r[1].trim());
-    const by = {}; rows.forEach(r => { const s = (r[3] || '').trim(); (by[s] = by[s] || []).push({n: r[1].trim(), p: (r[2] || '').trim() || 'після консультації', cat: (r[0] || '').trim()}) });
-    document.querySelectorAll('.plist[data-slug]').forEach(pl => { const a = by[pl.dataset.slug]; if (!a) return;
-      pl.innerHTML = a.map(r => `<div class="prow"><span>${esc(r.n)}</span><b>${esc(r.p)}</b><a href="zapys.html?p=${encodeURIComponent(r.n)}">Записатися</a></div>`).join('');
-      const cb = document.querySelector('.cost b'); if (cb) cb.textContent = fromP(a) });
-    document.querySelectorAll('table').forEach(tb => tb.querySelectorAll('tr.sub').forEach(sub => {
-      const a = sub.querySelector('a'); if (!a) return; const slug = a.getAttribute('href').replace('.html', ''); const arr = by[slug]; if (!arr) return;
-      tb.querySelectorAll(`tr[data-slug="${slug}"]`).forEach(x => x.remove());
-      let after = sub; arr.forEach(r => { const tr = document.createElement('tr'); tr.dataset.slug = slug; tr.innerHTML = `<td>${esc(r.n)}</td><td class="pr">${esc(r.p)}</td>`; after.after(tr); after = tr }) }));
-    document.querySelectorAll('a.svc').forEach(card => { const slug = card.getAttribute('href').replace('.html', ''); const a = by[slug]; const fe = card.querySelector('.from'); if (a && fe) fe.textContent = fromP(a) });
-    const extra = by[''] || []; if (extra.length && window.SITE_CATS) extra.forEach(r => { const g = document.querySelector(`.pgroup[data-g="${window.SITE_CATS[r.cat]}"] table`); if (g) { const tr = document.createElement('tr'); tr.innerHTML = `<td>${esc(r.n)}</td><td class="pr">${esc(r.p)}</td>`; g.appendChild(tr) } });
-    if (ps) showPrices();
-  }).catch(() => {});
+/* підказка біля кнопки дзвінка: чи відчинено зараз (за Києвом, графік береться з футера) */
+const hrs = [...document.querySelectorAll('footer span')].map(e => e.textContent).find(t => /^Пн–Пт/.test(t));
+if (hrs) {
+  const P = hrs.split(', ').map(x => /(\d\d:\d\d)–(\d\d:\d\d)/.exec(x)), W = [P[2], P[0], P[0], P[0], P[0], P[0], P[1]], z = t => t.replace(/^0/, '');
+  const show = () => { const k = new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Kyiv'})), d = k.getDay(), t = k.toTimeString().slice(0, 5), w = W[d]; let m;
+    if (w && t >= w[1] && t < w[2]) m = `Сьогодні працюємо до ${z(w[2])}`;
+    else { let i = w && t < w[1] ? 0 : 1; while (i < 8 && !W[(d + i) % 7]) i++; const n = (d + i) % 7; if (!W[n]) return; m = `Зараз зачинено. Телефонуйте ${i === 0 ? 'сьогодні' : i === 1 ? 'завтра' : ['у неділю', 'у понеділок', 'у вівторок', 'у середу', 'у четвер', 'у п\'ятницю', 'у суботу'][n]} з ${z(W[n][1])} або напишіть у Viber` }
+    document.querySelectorAll('[data-open]').forEach(e => { e.textContent = m; e.classList.toggle('on', m.startsWith('Сьогодні')) }) };
+  show(); setInterval(show, 60000);
 }
 })();
